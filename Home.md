@@ -66,7 +66,8 @@ Terminal 2: @ Workstation: Streaming Server
 ```
 $ pwd 
 /home/user/Bitol/SoftwareDevelopmentEnvironment/Docker/Services/ComputerVision/Classifiers/HaarCascades
-$ docker run -it -p 5001:5000/udp user/computervision-haarcascades
+$ docker build -t user/computervision-haarcascades .
+$ docker run -it -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix --device /dev/video0 -p 5001:5000/udp user/computervision-haarcascades
 $ python3 haarcascades.py quintanaroo 5000 172.17.0.1 5100
 ```
 
@@ -90,8 +91,9 @@ Terminal 2: @ Workstation: Streaming Server
 ```
 $ pwd 
 /home/user/Bitol/SoftwareDevelopmentEnvironment/Docker/Services/ComputerVision/ObjectDetectionApoorvaVinod
-$ docker run -it -p 5001:5000/udp user/computervision-objectdetectionapoorvavinod
-$ python3 haarcascades.py quintanaroo 5000 172.17.0.1 5100
+$ docker build -t user/computervision-objectdetectionapoorvavinod .
+$ docker run -it -e DISPLAY=:0 -v /tmp/.X11-unix:/tmp/.X11-unix --device /dev/video0 -p 5001:5000/udp user/computervision-objectdetectionapoorvavinod
+$ python3 main.py quintanaroo 5000 172.17.0.1 5100
 ```
 
 Terminal 3: @ Workstation: Viewer
