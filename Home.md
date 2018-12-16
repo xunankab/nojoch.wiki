@@ -28,7 +28,7 @@ sudo yum install -y python-gstreamer1 gstreamer1-plugins-good \
 
 ## Services
 
-### Computer Vision
+### Computer Vision: HaarCascades
 
 #### v0.01
 
@@ -67,6 +67,30 @@ Terminal 2: @ Workstation: Streaming Server
 $ pwd 
 /home/user/Bitol/SoftwareDevelopmentEnvironment/Docker/Services/ComputerVision/Classifiers/HaarCascades
 $ docker run -it -p 5001:5000/udp user/computervision-haarcascades
+$ python3 haarcascades.py quintanaroo 5000 172.17.0.1 5100
+```
+
+Terminal 3: @ Workstation: Viewer
+
+```
+$ gst-launch-1.0 -v udpsrc port=5100 ! application/x-rtp, media
+=video, clock-rate=90000, encoding-name=JPEG, payload=26 ! rtpjpegdepay ! jpegdec ! xvimagesink sync=0
+```
+
+### Computer Vision: Yolo Apoorva Vinod
+
+Terminal 1: @ Raspberry Pi: Publisher
+
+```
+$ gst-launch-1.0 -v v4l2src device=/dev/video0 ! image/jpeg,width=640, height=480, framerate=30/1 ! rtpjpegpay ! udpsink host=192.168.1.86 port=5001
+```
+
+Terminal 2: @ Workstation: Streaming Server
+
+```
+$ pwd 
+/home/user/Bitol/SoftwareDevelopmentEnvironment/Docker/Services/ComputerVision/ObjectDetectionApoorvaVinod
+$ docker run -it -p 5001:5000/udp user/computervision-objectdetectionapoorvavinod
 $ python3 haarcascades.py quintanaroo 5000 172.17.0.1 5100
 ```
 
