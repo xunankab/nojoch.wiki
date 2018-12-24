@@ -124,6 +124,5 @@ $ python3 yolo.py quintanaroo 5000 172.17.0.1 5100
 Terminal 3: @ Workstation: Viewer
 
 ```
-$ gst-launch-1.0 -v udpsrc port=5100 ! application/x-rtp, media
-=video, clock-rate=90000, encoding-name=JPEG, payload=26 ! rtpjpegdepay ! jpegdec ! xvimagesink sync=0
+$ gst-launch-1.0 -v udpsrc port=5100 ! application/x-rtp, media=video, clock-rate=90000, encoding-name=JPEG, payload=26 ! rtpjpegdepay ! jpegdec ! xvimagesink sync=0
 ```
