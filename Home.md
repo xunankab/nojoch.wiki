@@ -126,3 +126,7 @@ Terminal 3: @ Workstation: Viewer
 ```
 $ gst-launch-1.0 -v udpsrc port=5100 ! application/x-rtp, media=video, clock-rate=90000, encoding-name=JPEG, payload=26 ! rtpjpegdepay ! jpegdec ! xvimagesink sync=0
 ```
+
+## Tello
+
+- [@kodamap Object Traking Tello](https://github.com/kodamap/tellooo)
