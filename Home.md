@@ -134,3 +134,4 @@ $ gst-launch-1.0 -v udpsrc port=5100 ! application/x-rtp, media=video, clock-rat
 ## To Look At
 
 - [Influx Data Platform](https://docs.influxdata.com/platform/introduction)
+- [VAPI Implementation](https://github.com/GNOME/cheese/tree/master/src/vapi)
